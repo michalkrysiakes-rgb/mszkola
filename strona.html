@@ -133,18 +133,7 @@ const f=el("div","fm"),ti=el("input"),ab=el("button","bt","Dodaj");ti.placeholde
 function vd(v){const d=new Date(),di=(d.getDay()+6)%7,t=td();
 v.append(el("h1","",d.toLocaleDateString("pl-PL",{weekday:"long",day:"numeric",month:"long"})));
 if(!S.cl.length){v.append(el("p","sub","Zacznij od zakładki Klasy (dodaj klasy), potem uzupełnij Plan tygodnia."));return}
-vpw(v);vcal(v);const ls=S.tt.filter(e=>e.d==di).sort(srt);
-if(!ls.length)v.append(el("p","sub",di>4?"Weekend – brak lekcji.":"Brak lekcji w planie na dziś."));
-const sec=(e)=>{const h=el("div","sh");h.append(el("b","",lab(e)));h.append(el("span","",SN[e.s]));return h};
-ls.forEach(e=>{const w=el("div","sw");w.style.setProperty("--sc",ccol(e.c));w.append(sec(e));const pl=plan(e.c,e.s),x=pl.rows.find(y=>y.d==t&&y.id==e.id),r=x&&x.r;
-if(x&&x.cx)w.append(cxRow(e.c,e.s,x));else if(r){w.append(card(r,e.c+"|"+e.s));w.append(cxBtn(e.c,e.s,x))}else w.append(pl.M.length?el("p","sub","Brak tematu w planie na dziś (rozkład wyczerpany lub dzień wolny)."):noC(e.s,cls(e.c).lv));v.append(w)});
-v.append(el("h1","","Następny temat w każdej klasie"));v.append(el("p","sub","Klasy w kolejności najbliższej lekcji (od teraz). Temat z planu na tę lekcję – kliknij, by zobaczyć szczegóły i odhaczyć."));
-const nw=new Date(),ns=td()+" "+nw.toLocaleTimeString("sv",{hour:"2-digit",minute:"2-digit"}),seen={},it=[];
-S.tt.forEach(e=>{const p=e.c+"|"+e.s;if(seen[p]||!cls(e.c).id)return;seen[p]=1;const pl=plan(e.c,e.s),nx=pl.rows.find(x=>!x.cx&&x.d+" "+x.t>=ns);it.push({e,p,pl,nx})});
-it.sort((a,b)=>{const x=a.nx?a.nx.d+" "+a.nx.t:"9999",y=b.nx?b.nx.d+" "+b.nx.t:"9999";return x<y?-1:x>y?1:0});
-it.forEach(({e,p,pl,nx})=>{const tl=pl.M,r=nx&&nx.r||tl.find(r=>st(p,K(r))!="done"),w=el("div","sw"),h=el("div","sh");w.style.setProperty("--sc",ccol(e.c));h.append(el("b","","Klasa "+cls(e.c).name));
-const dd=nx?new Date(nx.d+"T12:00"):null;h.append(el("span","",SN[e.s]+(nx?" · "+(nx.d==td()?"dziś":DS[dd.getDay()]+" "+dd.getDate()+"."+String(dd.getMonth()+1).padStart(2,"0"))+" "+nx.t:"")));w.append(h);
-if(r)w.append(card(r,p));else w.append(tl.length?el("p","sub","Wszystkie tematy zrealizowane."):noC(e.s,cls(e.c).lv));v.append(w)});}
+vpw(v);vcal(v)}
 let cm=0,cd=null;
 function vcal(v){const now=new Date(),b=new Date(now.getFullYear(),now.getMonth()+cm,1),y=b.getFullYear(),m=b.getMonth(),n=new Date(y,m+1,0).getDate(),off=(b.getDay()+6)%7,tdy=td();
 const done={};Object.keys(S.pr).forEach(p=>Object.keys(S.pr[p]).forEach(k=>{const e=S.pr[p][k];if(e&&e.dt&&e.st=="done")(done[e.dt]=done[e.dt]||[]).push({p,k,e})}));
@@ -156,7 +145,7 @@ for(let d=1;d<=n;d++){const dt=new Date(y,m,d),ds=dt.toLocaleDateString("sv"),wd
 b2.append(el("span","",String(d)));if(nl)b2.append(el("small","",nl+" lek."));if(done[ds])b2.append(el("i","","●"));
 b2.onclick=()=>{cd=cd==ds?null:ds;R()};g.append(b2)}
 v.append(g);
-if(cd){const dt=new Date(cd+"T12:00:00"),wd=(dt.getDay()+6)%7;v.append(el("h2","",dt.toLocaleDateString("pl-PL",{weekday:"long",day:"numeric",month:"long"})));
+const _c=cd||tdy;{const cd=_c,dt=new Date(cd+"T12:00:00"),wd=(dt.getDay()+6)%7;v.append(el("h2","",dt.toLocaleDateString("pl-PL",{weekday:"long",day:"numeric",month:"long"})));
 const ls=S.tt.filter(e=>e.d==wd&&cls(e.c).id).sort(srt),fd=FRS().find(x=>cd>=x.a&&cd<=x.b);
 if(fd)v.append(el("p","sub","Dzień wolny: "+fd.n+"."));else if(!ls.length)v.append(el("p","sub",wd>4?"Weekend.":"Brak lekcji w planie."));
 else{v.append(el("p","sub",cd<tdy?"Tematy zaplanowane na ten dzień (dzień minął).":cd==tdy?"Tematy na dziś:":"Podpowiadane tematy na ten dzień:"));

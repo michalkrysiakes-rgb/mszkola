@@ -94,8 +94,8 @@ let tm,lw=0;function sv(){lw=Date.now();clearTimeout(tm);tm=setTimeout(()=>{lw=D
 function setp(p,k,f,v){(P(p)[k]=P(p)[k]||{})[f]=v;sv()}
 function mig(d){d=Object.assign({cl:[],tt:[],pr:{},as:{},gr:{}},d);d.cl.forEach(c=>{if(c.lv==null)c.lv=1});d.tt.forEach(e=>{if(!e.s)e.s="inf"});
 Object.keys(d.pr).forEach(k=>{if(!k.includes("|")){d.pr[k+"|inf"]=d.pr[k];delete d.pr[k]}});if(d.as&&d.as.m&&Object.values(d.as.m).some(x=>x.c))d.as={};return d}
-function card(r,p){const k=K(r),s=p?(P(p)[k]||{}):{},id=(p||rs+rl)+k,w=el("div","it "+(s.st||"")),h=el("div","rw");
-if(p){const cb=el("input");cb.type="checkbox";cb.className="cb";cb.checked=s.st=="done";cb.onchange=()=>{setp(p,k,"st",cb.checked?"done":"");if(cb.checked&&!s.dt)setp(p,k,"dt",td());R()};h.append(cb)}
+function card(r,p,nocb){const k=K(r),s=p?(P(p)[k]||{}):{},id=(p||rs+rl)+k,w=el("div","it "+(s.st||"")),h=el("div","rw");
+if(p&&!nocb){const cb=el("input");cb.type="checkbox";cb.className="cb";cb.checked=s.st=="done";cb.onchange=()=>{setp(p,k,"st",cb.checked?"done":"");if(cb.checked&&!s.dt)setp(p,k,"dt",td());R()};h.append(cb)}
 const b=el("button","tb");b.append(el("b","",r[0]+". "),document.createTextNode(s.my||r[1]));if(s.st=="moved")b.append(el("i","bd"," · przesunięte"));if(s.st=="cancel")b.append(el("i","bd"," · anulowany"));if(r[6]=="w")b.append(el("i","bd"," · mój temat"));
 b.onclick=()=>{open=open==id?null:id;R()};h.append(b);w.append(h);
 if(open==id){const bo=el("div","bo");
@@ -155,7 +155,7 @@ const ls=S.tt.filter(e=>e.d==wd&&cls(e.c).id).sort(srt),fd=FRS().find(x=>cd>=x.a
 if(fd)v.append(el("p","sub","Dzień wolny: "+fd.n+"."));else if(!ls.length)v.append(el("p","sub",wd>4?"Weekend.":"Brak lekcji w planie."));
 else{v.append(el("p","sub",cd<tdy?"Tematy zaplanowane na ten dzień (dzień minął).":cd==tdy?"Tematy na dziś:":"Podpowiadane tematy na ten dzień:"));
 ls.forEach(e=>{const w=el("div","sw");w.style.setProperty("--sc",ccol(e.c));const h=el("div","sh");h.append(el("b","",lab(e)));h.append(el("span","",SN[e.s]));w.append(h);
-const x=plan(e.c,e.s).rows.find(y=>y.d==cd&&y.id==e.id);if(x&&x.cx)w.append(cxRow(e.c,e.s,x));else if(x&&x.r){w.append(card(x.r,e.c+"|"+e.s));w.append(cxBtn(e.c,e.s,x))}else w.append(el("p","sub",cd<"2026-09-02"?"Przed rozpoczęciem realizacji (od 2.09).":"Brak tematu – rozkład i szablon się skończyły."));v.append(w)})}}}
+const x=plan(e.c,e.s).rows.find(y=>y.d==cd&&y.id==e.id);if(x&&x.cx)w.append(cxRow(e.c,e.s,x));else if(x&&x.r){w.append(card(x.r,e.c+"|"+e.s,1));w.append(cxBtn(e.c,e.s,x))}else w.append(el("p","sub",cd<"2026-09-02"?"Przed rozpoczęciem realizacji (od 2.09).":"Brak tematu – rozkład i szablon się skończyły."));v.append(w)})}}}
 function vk(v){const f=el("div","fm"),i=el("input"),lv=el("select"),b=el("button","bt","Dodaj klasę");i.placeholder="Nazwa klasy, np. 1a";
 [0,1,2,3,4].forEach(n=>{const o=el("option","","poziom: "+lvn(n));o.value=n;lv.append(o)});lv.value="1";
 b.onclick=()=>{const n=i.value.trim();if(!n)return;const id=nid();S.cl.push({id,name:n,lv:+lv.value});sc=id;ss=+lv.value?"inf":"wf";sv();R()};f.append(i,lv,b);v.append(f);

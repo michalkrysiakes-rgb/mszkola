@@ -1,6 +1,6 @@
 {
   // Ustawienia Workera MSzkoły (Cloudflare Workers Builds)
-  "name": "black-forest-9297",
+  "name": "mszkola",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "keep_vars": true,

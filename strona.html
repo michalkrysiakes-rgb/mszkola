@@ -1,54 +1,72 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>MSzkoła</title>
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>MSzkoła</title><meta name="theme-color" content="#10233c"><link rel="icon" href="/ikona.svg">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f5f1;--c:#fff;--t:#1f2328;--m:#667;--b:#dcd9d0;--a:#2f6f5e;--ok:#2e7d32;--mv:#b26a00}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17191a;--c:#222526;--t:#e8e6e1;--m:#9a9fa3;--b:#3a3e40;--a:#6fc2ab;--ok:#7bc67e;--mv:#e0a64a}}
-:root[data-theme=dark]{--bg:#17191a;--c:#222526;--t:#e8e6e1;--m:#9a9fa3;--b:#3a3e40;--a:#6fc2ab;--ok:#7bc67e;--mv:#e0a64a}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--t);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:760px;margin:0 auto;padding:16px}
-h1{font-size:1.3rem;margin:0 0 4px}h2{font-size:1rem;color:var(--a);margin:22px 0 8px;text-transform:uppercase;letter-spacing:.04em}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--pg:#10233c;--nv:#1c4a3c;--bg:#f3f5f7;--c:#fff;--t:#17222e;--m:#536170;--b:#d2d9e0;--a:#17355a;--g:#1c5442;--ok:#1f6b50;--mv:#8a5a12;--er:#a3182c;--se:Georgia,"Iowan Old Style","Palatino Linotype",serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--pg:#0a1626;--nv:#143a2f;--bg:#111e2d;--c:#18283a;--t:#e6ebf0;--m:#9dabb9;--b:#2e4056;--a:#a8c6e6;--g:#86c4aa;--ok:#7cc4a4;--mv:#d9ab62;--er:#f08a98}}
+:root[data-theme=dark]{color-scheme:dark;--pg:#0a1626;--nv:#143a2f;--bg:#111e2d;--c:#18283a;--t:#e6ebf0;--m:#9dabb9;--b:#2e4056;--a:#a8c6e6;--g:#86c4aa;--ok:#7cc4a4;--mv:#d9ab62;--er:#f08a98}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+body{margin:0;background:var(--pg);color:var(--t);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+/* sowa: szkic białą kreską (public/sowa.svg), głowa w nagłówku, pióra w pasku */
+.tlo{position:fixed;z-index:-1;right:12px;bottom:0;width:min(440px,calc((100vw - 790px)/2));height:auto;opacity:.5;pointer-events:none}
+@media(max-width:1199px){.tlo{display:none}}
+.top{color:#fff;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='28'><path d='M0 0a12 12 0 0 0 24 0a12 12 0 0 0 24 0M-12 14a12 12 0 0 0 24 0a12 12 0 0 0 24 0a12 12 0 0 0 24 0' fill='none' stroke='%23fff' stroke-opacity='.075' stroke-width='1.500'/></svg>") var(--pg)}
+.in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:13px}
+.znak{width:72px;height:auto;flex:none}.nz{flex:1;min-width:0}.nz strong{display:block;font:700 1.55rem/1.1 var(--se)}.nz span{display:block;font-size:.8rem;color:#c5d1de;margin-top:3px;line-height:1.25}
+#ck{text-align:right;font-size:.78rem;color:#c5d1de;line-height:1.25;flex:none}
+#nv{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--nv);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 max(8px,calc((100% - 744px)/2))}
+#nv .tab{all:unset;box-sizing:border-box;cursor:pointer;color:#dbe8e2;font-size:.94rem;padding:12px 11px 9px;border-bottom:3px solid transparent;white-space:nowrap}
+#nv .tab:hover{color:#fff}#nv .tab.on{color:#fff;font-weight:600;border-bottom-color:#fff}#nv .tab:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+main{box-sizing:border-box;max-width:760px;min-height:75vh;margin:0 auto;padding:14px 16px 28px;background:var(--bg)}
+#sy{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.8rem;color:var(--m);margin:0 0 16px}
+h1{font:700 1.4rem/1.25 var(--se);margin:0 0 6px}#v>h1::first-letter{text-transform:uppercase}
+h2{font-size:1.02rem;color:var(--g);margin:26px 0 10px;padding-bottom:5px;border-bottom:1px solid var(--b)}
 .sub{color:var(--m);font-size:.9rem;margin:0 0 12px}
-.bar{height:8px;background:var(--b);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0}
-#pr{font-size:.85rem;color:var(--m);margin:4px 0 0}
-.it{background:var(--c);border:1px solid var(--b);border-radius:10px;margin-bottom:8px;overflow:hidden}
-.it.done{border-left:4px solid var(--ok)}.it.moved{border-left:4px solid var(--mv)}
-.hd{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:baseline;width:100%;padding:12px 14px;cursor:pointer}
-.hd b{color:var(--a);min-width:2.2em}.tt{flex:1}.bd{font-style:normal;font-size:.75rem;color:var(--m)}
+.bar{height:6px;background:var(--b);border-radius:3px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--ok);width:0}
+.it{background:var(--c);border:1px solid var(--b);border-radius:6px;margin-bottom:8px;overflow:hidden}
+.it.done{border-left:3px solid var(--ok)}.it.moved{border-left:3px solid var(--mv)}
+.hd{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:center;width:100%;padding:12px 14px;cursor:pointer}.hd:hover .mt{color:var(--a)}.hd:focus-visible{outline:2px solid var(--g);outline-offset:-3px}
+.tt{flex:1;min-width:0}.mt{display:block;font-weight:600}.md{display:block;font-size:.84rem;color:var(--m);margin-top:2px}.bd{font-style:normal;font-size:.78rem;color:var(--m)}
 .done .bd{color:var(--ok)}.moved .bd{color:var(--mv)}
-.bo{padding:0 14px 14px;font-size:.93rem}.bo p{margin:8px 0}.m{color:var(--m);font-size:.82rem}
+.bo{padding:0 14px 14px;font-size:.93rem}.it>.bo:first-child{padding-top:12px}.bo p{margin:8px 0}.m{color:var(--m);font-size:.82rem}
 label{display:block;font-size:.8rem;color:var(--m);margin-top:10px}
-input,select,textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--b);border-radius:6px;background:var(--bg);color:var(--t)}
+input,select,textarea{width:100%;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--b);border-radius:5px;background:var(--c);color:var(--t)}
 textarea{min-height:110px;resize:vertical}
-#nv{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.tab,.bt,.cl{font:inherit;border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:8px;padding:8px 12px;cursor:pointer}
-.tab.on,.cl.on{background:var(--a);color:var(--bg);border-color:var(--a)}
-.cl{display:block;width:100%;text-align:left;margin-bottom:6px}
-.rw{display:flex;align-items:center;gap:10px;padding:10px 14px}.rw2{display:flex;justify-content:space-between;align-items:center;padding:8px 14px}
-.tb{all:unset;flex:1;cursor:pointer;padding:2px 0}.tb b{color:var(--a)}
-.cb{width:22px;height:22px;flex:none}
+.tab,.bt,.cl{font:inherit;border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:5px;padding:8px 13px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.tab:hover,.bt:hover,.cl:hover,.sm:hover{border-color:var(--a)}
+.tab.on,.cl.on,.bt.pri{background:var(--a);color:var(--bg);border-color:var(--a)}
+.cl{display:block;width:100%;text-align:left;margin-bottom:6px;border-left:4px solid var(--sc,var(--b))}.cl.on{background:var(--sc,var(--a));border-color:var(--sc,var(--a));color:#fff}
+.rw{display:flex;align-items:center;gap:10px;padding:10px 14px}.rw2{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px}
+.tb{all:unset;flex:1;cursor:pointer;padding:2px 0}.tb b{color:var(--a)}.tb:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.cb{width:22px;height:22px;flex:none;accent-color:var(--ok)}
 .fm{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.fm input,.fm select{width:auto;flex:1;min-width:110px}
-.bar{margin:10px 0}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px}.cal .wh{font-size:.7rem;color:var(--m);text-align:center}
-.cd{font:inherit;min-height:48px;border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:8px;padding:4px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
-.cd small{font-size:.65rem;color:var(--m);line-height:1.1}.cd.tdy{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a);font-weight:700}.cd.on{background:var(--a);color:var(--bg)}.cd.on small,.cd.on i{color:var(--bg)}.cd.we{opacity:.65}.cd i{color:var(--ok);font-style:normal;font-size:.7rem;line-height:1}
-.mh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:22px 0 8px}.mh b{text-transform:capitalize}
-.s-inf{--sc:#2b6cb0}.s-wf{--sc:#d9730d}
-.sh{display:flex;align-items:center;gap:8px;margin:22px 0 8px;padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--sc) 16%,var(--c));border-left:6px solid var(--sc);color:var(--t)}
-.sh b{color:var(--sc);text-transform:uppercase;letter-spacing:.04em;font-size:.95rem}.sh span{margin-left:auto;font-size:.8rem;color:var(--m)}
-.sw{border-left:4px solid var(--sc);border-radius:12px;padding:6px 0 0 8px;margin-bottom:10px;background:color-mix(in srgb,var(--sc) 7%,transparent)}
-.tab.s-inf.on,.tab.s-wf.on{background:var(--sc);border-color:var(--sc)}.tab.s-inf,.tab.s-wf{border-color:var(--sc)}
-.pill{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--sc);color:#fff;font-size:.75rem;margin-left:6px}
-.cl{border-left:6px solid var(--sc,var(--b))}.cl.on{background:var(--sc,var(--a));border-color:var(--sc,var(--a))}
-body{background:var(--bg)}body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='xMidYMax slice'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%2389c4f4'/><stop offset='1' stop-color='%23fdf3dc'/></linearGradient></defs><rect width='1200' height='800' fill='url(%23g)'/><circle cx='1020' cy='140' r='60' fill='%23ffd75e'/><g fill='%23ffffff' opacity='.85'><ellipse cx='220' cy='150' rx='90' ry='26'/><ellipse cx='290' cy='135' rx='60' ry='24'/><ellipse cx='700' cy='230' rx='110' ry='28'/></g><rect y='690' width='1200' height='110' fill='%2381b868'/><rect x='260' y='430' width='680' height='265' fill='%23c8553d'/><rect x='260' y='410' width='680' height='26' fill='%238e3b2a'/><polygon points='520,410 600,330 680,410' fill='%238e3b2a'/><rect x='560' y='540' width='80' height='155' fill='%236b3a2e'/><g fill='%23fff3c4'><rect x='300' y='460' width='60' height='60'/><rect x='390' y='460' width='60' height='60'/><rect x='480' y='460' width='60' height='60'/><rect x='660' y='460' width='60' height='60'/><rect x='750' y='460' width='60' height='60'/><rect x='840' y='460' width='60' height='60'/><rect x='300' y='570' width='60' height='60'/><rect x='390' y='570' width='60' height='60'/><rect x='750' y='570' width='60' height='60'/><rect x='840' y='570' width='60' height='60'/></g><circle cx='600' cy='368' r='20' fill='%23fff'/><rect x='596' y='250' width='6' height='90' fill='%23555'/><rect x='602' y='252' width='44' height='26' fill='%23e11d48'/><rect x='110' y='560' width='24' height='140' fill='%236b4a2f'/><circle cx='122' cy='530' r='80' fill='%232f8f5b'/><rect x='1060' y='580' width='24' height='120' fill='%236b4a2f'/><circle cx='1072' cy='550' r='70' fill='%23379d65'/></svg>") center bottom/cover no-repeat;opacity:.45;pointer-events:none}
-main{background:color-mix(in srgb,var(--bg) 78%,transparent);border-radius:14px}
-.it.cancel{opacity:.55;border-left:4px solid #b00020}.it.cancel .tb{text-decoration:line-through}.hr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px;font-size:.85rem;color:var(--m)}.hr b{color:var(--t)}.hr.past b{color:var(--m)}.hr input{width:auto}.sm{font:inherit;font-size:.8rem;padding:3px 9px;border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:8px;cursor:pointer}
-.it.lb b{color:var(--t)}.it.lb .bd,.it.lb.done .bd{color:var(--m)}
-.pw{background:var(--c);border:1px solid var(--b);border-left:6px solid #d9730d;border-radius:12px;padding:10px 14px;margin:8px 0 14px}.pw>b{display:block;margin-bottom:6px}.pi{padding:4px 0;font-size:.92rem;border-top:1px solid var(--b)}.pi.mine{display:flex;justify-content:space-between;gap:8px;align-items:center}.pw .fm{margin:8px 0 0}
-.it.mr{display:flex;gap:6px;align-items:flex-start;padding:6px 8px}.it.mr .nr{width:3.6em;flex:none;padding:6px}.it.mr textarea{flex:1;min-width:0;resize:none;overflow:hidden;line-height:1.35;padding:6px 8px}.it.mr .mb{display:flex;flex-direction:column;gap:4px;flex:none}.it.mr .sm{flex:none;padding:6px 9px}.it.mr .sm:disabled{opacity:.3}
-.cxl{background:color-mix(in srgb,#b00020 9%,var(--c));color:var(--m)}.rw2 .sm{margin-left:auto;flex:none}.sw>.sm{margin:0 0 8px 8px}
-.bg{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto;flex:none;max-width:52%}.bg .sm{margin:0}.rw2{gap:8px}
-.cd.off{background:color-mix(in srgb,#d9730d 16%,var(--c))}.cd .fx{color:#b45309;font-weight:600}.cd u{text-decoration:none;color:#d97706;font-size:.7rem;line-height:1}.cd.on u,.cd.on .fx{color:var(--bg)}.evr{padding:7px 12px;margin:4px 0;border-radius:10px;border-left:5px solid #d97706;background:color-mix(in srgb,#d97706 10%,var(--c));font-size:.92rem}.evr.w{border-left-color:#b45309;background:color-mix(in srgb,#b45309 16%,var(--c));font-weight:600}
-</style></head><body><main><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px"><span style="font-size:1.4rem;font-weight:700;color:var(--a)">MSzkoła</span><span id="ck" style="text-align:right;font-size:.8rem;color:var(--m);line-height:1.2"></span></div><nav id="nv"></nav><div id="sy" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.8rem;color:var(--m);margin:-4px 0 10px"></div><div id="v"></div></main><script>
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px}.cal .wh{font-size:.72rem;color:var(--m);text-align:center}
+.cd{font:inherit;min-height:50px;border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:5px;padding:4px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.cd:hover{border-color:var(--a)}.cd small{font-size:.65rem;color:var(--m);line-height:1.1}.cd.we{opacity:.7}.cd i{color:var(--ok);font-style:normal;font-size:.7rem;line-height:1}
+.cd.off{background:color-mix(in srgb,var(--mv) 11%,var(--c))}.cd .fx{color:var(--mv);font-weight:600}.cd u{text-decoration:none;color:var(--g);font-size:.7rem;line-height:1}
+.cd.tdy{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a);font-weight:700}.cd.on{background:var(--a);color:var(--bg)}.cd.on small,.cd.on i,.cd.on u,.cd.on .fx{color:var(--bg)}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:22px 0 8px}.mh b{text-transform:capitalize;font-family:var(--se);font-size:1.1rem}
+.s-inf{--sc:#1f4e7a}.s-wf{--sc:#2a6a50}
+.sh{display:flex;align-items:center;gap:8px;padding:2px 2px 8px}.sh::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--sc);flex:none}
+.sh b{font-size:.95rem}.sh span{margin-left:auto;font-size:.8rem;color:var(--m)}
+.sw{margin:18px 0 10px}
+.tab.s-inf.on,.tab.s-wf.on{background:var(--sc);border-color:var(--sc);color:#fff}
+.pill{display:inline-block;padding:2px 8px;border-radius:4px;background:var(--g);color:var(--bg);font-size:.75rem;margin-left:6px}
+.it.cancel{opacity:.6}.it.cancel .tb{text-decoration:line-through}.hr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px;font-size:.85rem;color:var(--m)}.hr b{color:var(--t)}.hr.past b{color:var(--m)}.hr input{width:auto}
+.sm{font:inherit;font-size:.8rem;padding:4px 9px;border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:5px;cursor:pointer}
+.it.lb b{color:var(--t)}.it.lb:not(.mr){padding:8px 14px}.it.lb .bd,.it.lb.done .bd{color:var(--m)}
+.pw{background:var(--c);border:1px solid var(--b);border-top:3px solid var(--g);border-radius:6px;padding:12px 14px;margin:8px 0 14px}.pw>b{display:block;margin-bottom:6px}.pi{padding:5px 0;font-size:.92rem;border-top:1px solid var(--b)}.pi.mine{display:flex;justify-content:space-between;gap:8px;align-items:center}.pw .fm{margin:8px 0 0}
+.it.mr{display:flex;gap:6px;align-items:flex-start;padding:6px 8px}.it.mr .nr{width:3.6em;flex:none;padding:6px}.it.mr textarea{flex:1;min-width:0;min-height:0;resize:none;overflow:hidden;line-height:1.35;padding:6px 8px}.it.mr .mb{display:flex;flex-direction:column;gap:4px;flex:none}.it.mr .sm{flex:none;padding:6px 9px}.it.mr .sm:disabled{opacity:.3}
+.cxl{background:color-mix(in srgb,var(--er) 7%,var(--c));color:var(--m)}.rw2 .sm{margin-left:auto;flex:none}
+.bg{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;margin-left:auto;flex:none;max-width:52%}.bg .sm{margin:0}
+.evr{padding:7px 12px;margin:4px 0;border-radius:5px;background:color-mix(in srgb,var(--g) 10%,var(--c));font-size:.92rem}.evr.w{background:color-mix(in srgb,var(--mv) 13%,var(--c));font-weight:600}
+/* materiały */
+.kt{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:10px}.kt th,.kt td{border:1px solid var(--b);padding:7px 9px;text-align:left;vertical-align:top}.kt th{background:color-mix(in srgb,var(--a) 9%,var(--c))}.kc{white-space:nowrap}.kz{font-weight:600}
+.pp{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;margin-top:4px}.pp img{height:230px;width:auto;flex:none;border:1px solid var(--b);background:#fff}.dn{border-top:1px solid var(--b);margin-top:12px;padding-top:4px}
+.pu{text-align:center;color:var(--m);padding:26px 0 14px}.pu i{display:block;width:120px;height:101px;margin:0 auto;background:var(--m);-webkit-mask:url(/sowa-glowa.svg) center/contain no-repeat;mask:url(/sowa-glowa.svg) center/contain no-repeat}
+@media(max-width:560px){main{min-height:100vh}.kt,.kt tbody{display:block}.kt thead{display:none}.kt tr{display:block;border-top:1px solid var(--b);padding:9px 0}.kt td{display:block;border:0;padding:1px 0}.kt .kc,.kt .kp{display:inline;color:var(--m);font-size:.82rem}.kt .kp::before{content:"· "}}
+@media(max-width:430px){#nv{padding:0 4px;justify-content:space-between}#nv .tab{font-size:.86rem;padding:12px 6px 9px}.nz span{display:none}}
+</style></head><body><img class="tlo" src="/sowa.svg" alt=""><header class="top"><div class="in"><img class="znak" src="/sowa-glowa.svg" alt="Sowa, znak MSzkoły"><div class="nz"><strong>MSzkoła</strong><span>Informatyka i wychowanie fizyczne</span></div><span id="ck"></span></div></header><nav id="nv" aria-label="Główne"></nav><main><div id="sy"></div><div id="v"></div></main>
+<script>
 const D=[["#","I półrocze"],
 [1,"Zapoznaję się z komputerem","Pracownia komputerowa, zastosowania komputera, nazwy elementów zestawu, mysz, uruchamianie płyty CD.","Wie, jak korzystać z komputera bezpiecznie dla zdrowia; zna elementy zestawu; używa myszy.","1.1 3.1 3.2","s. 2-3, płyta zaj. 1"],
 [2,"Posługuję się myszą komputerową","Postawa ciała, nazwy elementów, kursor myszy, metoda złap-przenieś-upuść, laptop/smartfon/tablet.","Siedzi prawidłowo; rozpoznaje urządzenia; prawidłowo używa myszy.","3.1 3.2 5.1","s. 4-5, zaj. 2"],
@@ -87,7 +105,7 @@ const L=(s,v)=>C[s][v]||[],TP=(s,v)=>L(s,v).filter(r=>r[0]!="#");
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 let S={cl:[],tt:[],pr:{},as:{}},tab="dz",sc=null,ss="inf",rs="inf",rl=1,open=null,ref=null,del=false,rv="sz",zv="li";
 const K=r=>r[7]||String(r[0]),P=p=>(S.pr[p]=S.pr[p]||{}),st=(p,k)=>((S.pr[p]||{})[k]||{}).st,td=()=>new Date().toLocaleDateString("sv");
-const CCOL=["#e11d48","#2563eb","#16a34a","#d97706","#7c3aed","#0891b2","#db2777","#65a30d","#475569"],ccol=c=>CCOL[Math.max(0,S.cl.findIndex(x=>x.id==c))%CCOL.length];
+const CCOL=["#1f4e7a","#2a6a50","#7d5a1e","#5a4a80","#1f7480","#7c3a48","#4a5b6c","#5f6b2a","#8a4f2f"],ccol=c=>CCOL[Math.max(0,S.cl.findIndex(x=>x.id==c))%CCOL.length];
 const cls=c=>S.cl.find(x=>x.id==c)||{},nm=c=>cls(c).name||"?",prog=(p,s,v)=>TP(s,v).filter(r=>st(p,K(r))=="done").length,lab=e=>e.t+" · klasa "+nm(e.c)+" · "+SN[e.s];
 const srt=(a,b)=>a.t<b.t?-1:1,nid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,5),lvn=n=>n?"klasa "+n:"zerówka (0)";
 const noC=(s,v)=>el("p","sub","Rozkład: "+SN[s]+", "+lvn(v)+" – jeszcze nie dodany. Wgraj program, a wprowadzę go tutaj.");
@@ -121,7 +139,7 @@ for(let d=new Date(2026,8,2);d<=new Date(2027,5,25);d.setDate(d.getDate()+1)){co
 const cxk=(c,s)=>c+"|"+s,cxg=(c,s,x)=>((S.cx||{})[cxk(c,s)]||{})[x.d+"|"+x.id];
 function cxSet(c,s,x,why){S.cx=S.cx||{};const m=S.cx[cxk(c,s)]=S.cx[cxk(c,s)]||{},k=x.d+"|"+x.id;if(why==null)delete m[k];else m[k]=why||"Lekcja odwołana";sv();R()}
 function cxBtn(c,s,x){const b=el("button","sm","Odwołaj lekcję");b.title="Np. wyjście klasy, wydarzenie – temat przejdzie na następną lekcję";b.onclick=ev=>{ev.stopPropagation();const w=prompt("Powód odwołania lekcji (temat i kolejne przesuną się o jedną lekcję):","Wyjście klasy");if(w!==null)cxSet(c,s,x,w.trim())};return b}
-function cxRow(c,s,x){const w=el("div","it rw2 cxl");w.append(el("span","","🚫 Lekcja odwołana: "+x.cx));const b=el("button","sm","Przywróć");b.onclick=()=>cxSet(c,s,x,null);w.append(b);return w}
+function cxRow(c,s,x){const w=el("div","it rw2 cxl");w.append(el("span","","Lekcja odwołana: "+x.cx));const b=el("button","sm","Przywróć");b.onclick=()=>cxSet(c,s,x,null);w.append(b);return w}
 function insSet(c,s,x,t){S.ins=S.ins||{};const p=c+"|"+s,m=S.ins[p]=S.ins[p]||{},k=x.d+"|"+x.id;if(t==null)delete m[k];else m[k]={id:(m[k]&&m[k].id)||nid(),t};sv();R()}
 function insBtns(c,s,x){const g=el("span","bg");if(x.ins){const e=el("button","sm","✎");e.title="Popraw wstawiony temat";e.onclick=ev=>{ev.stopPropagation();const t=prompt("Temat tej lekcji:",x.ins.t);if(t&&t.trim())insSet(c,s,x,t.trim())};
 const d=el("button","sm","✕");d.title="Usuń wstawiony temat – kolejne tematy wrócą o jedną lekcję wcześniej";d.onclick=ev=>{ev.stopPropagation();if(confirm("Usunąć wstawiony temat „"+x.ins.t+"”?"))insSet(c,s,x,null)};g.append(e,d)}
@@ -154,7 +172,7 @@ b2.append(el("span","",String(d)));if(nl)b2.append(el("small","",nl+" lek."));if
 b2.onclick=()=>{cd=cd==ds?null:ds;R()};g.append(b2)}
 v.append(g);
 const _c=cd||tdy;{const cd=_c,dt=new Date(cd+"T12:00:00"),wd=(dt.getDay()+6)%7;v.append(el("h2","",dt.toLocaleDateString("pl-PL",{weekday:"long",day:"numeric",month:"long"})));
-const ls=S.tt.filter(e=>e.d==wd&&cls(e.c).id).sort(srt),fd=offAll(cd);evDay(cd).forEach(x=>{const w=el("div","evr"+(isW(x)?" w":""));w.textContent=(isW(x)?"🏖 ":"★ ")+x.n+(isW(x)?" – dzień wolny"+(x.lv?" dla klas "+x.lv.join(", "):""):"")+(x.a!=x.b?" ("+x.a.slice(8)+"."+x.a.slice(5,7)+"–"+x.b.slice(8)+"."+x.b.slice(5,7)+")":"");v.append(w)});
+const ls=S.tt.filter(e=>e.d==wd&&cls(e.c).id).sort(srt),fd=offAll(cd);evDay(cd).forEach(x=>{const w=el("div","evr"+(isW(x)?" w":""));w.textContent=(isW(x)?"":"★ ")+x.n+(isW(x)?" – dzień wolny"+(x.lv?" dla klas "+x.lv.join(", "):""):"")+(x.a!=x.b?" ("+x.a.slice(8)+"."+x.a.slice(5,7)+"–"+x.b.slice(8)+"."+x.b.slice(5,7)+")":"");v.append(w)});
 if(fd)v.append(el("p","sub","Brak lekcji."));else if(!ls.length)v.append(el("p","sub",wd>4?"Weekend.":"Brak lekcji w planie."));
 else{v.append(el("p","sub",cd<tdy?"Tematy zaplanowane na ten dzień (dzień minął).":cd==tdy?"Tematy na dziś:":"Podpowiadane tematy na ten dzień:"));
 ls.forEach(e=>{const w=el("div","sw");w.style.setProperty("--sc",ccol(e.c));const h=el("div","sh");h.append(el("b","",lab(e)));h.append(el("span","",SN[e.s]));w.append(h);
@@ -180,8 +198,8 @@ function vsp(v,c,sj){const t=td(),pl=plan(c,sj),fr=FRS().filter(x=>isW(x)&&(!x.l
 let nn=0;const it=pl.rows.map(r=>({d:r.d,k:1,r,n:r.cx?0:++nn})).concat(fr.map(x=>({d:x.a<"2026-09-02"?"2026-09-02":x.a,k:0,x})));it.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.k-b.k);
 const LR=pl.rows.filter(r=>!r.cx),done=LR.filter(r=>r.d<t).length,ncx=pl.rows.length-LR.length;
 v.append(el("h2","","Spis lekcji od 2 września"));v.append(el("p","sub","Wszystkich lekcji: "+LR.length+" · odbyło się: "+done+" · zostało: "+(LR.length-done)+(ncx?" · odwołanych: "+ncx:"")+". Z uwzględnieniem świąt, ferii i przerw. „+ Temat” wstawia własny temat na wybraną lekcję, a „Odwołaj” odwołuje lekcję – w obu przypadkach kolejne tematy przesuwają się o jedną lekcję."));
-it.forEach(e=>{if(!e.k){const w=el("div","it rw2");w.style.background="color-mix(in srgb,#d9730d 14%,var(--c))";w.append(el("span","","🏖 "+e.x.n+" · "+(e.x.a==e.x.b?pd(e.x.a):pd(e.x.a)+" – "+pd(e.x.b))));v.append(w);return}
-if(e.r.cx){const w=el("div","it rw2 cxl");w.append(el("span","","🚫 "+pd(e.d)+" · "+e.r.t+" – odwołana: "+e.r.cx));const b=el("button","sm","Przywróć");b.onclick=()=>cxSet(c,sj,e.r,null);w.append(b);v.append(w);return}
+it.forEach(e=>{if(!e.k){const w=el("div","it rw2");w.style.background="color-mix(in srgb,var(--mv) 12%,var(--c))";w.append(el("span","",e.x.n+" · "+(e.x.a==e.x.b?pd(e.x.a):pd(e.x.a)+" – "+pd(e.x.b))));v.append(w);return}
+if(e.r.cx){const w=el("div","it rw2 cxl");w.append(el("span","",pd(e.d)+" · "+e.r.t+" – odwołana: "+e.r.cx));const b=el("button","sm","Przywróć");b.onclick=()=>cxSet(c,sj,e.r,null);w.append(b);v.append(w);return}
 const w=el("div","it rw2"),tp=e.r.r;if(e.d==t)w.style.outline="2px solid var(--sc,var(--a))";if(e.r.past)w.style.opacity=".7";
 const l=el("span","",e.n+". "+pd(e.d)+" · "+e.r.t+(tp?" – "+(e.r.ins?"★ ":"")+tp[1]:""));if(e.r.ins)l.style.fontWeight="600";w.append(l);if(tp&&st(c+"|"+sj,K(tp))=="done")w.append(el("span","bd","✓"));const g=insBtns(c,sj,e.r),ob=cxBtn(c,sj,e.r);ob.textContent="Odwołaj";g.append(ob);w.append(g);v.append(w)});
 v.append(el("p","sub","Koniec zajęć: 25.06.2027"))}
@@ -289,19 +307,53 @@ if(ot=="po"){const b3=el("div","fm");[1,2].forEach(h=>{const b=el("button","tab"
 const cz=ot=="cz";v.append(el("p","sub",cz?"Oceny cząstkowe – komentarze (po zadaniu lub lekcji): "+SN[os]+", "+lvn(ol)+". Edytuj, usuwaj i dodawaj własne.":"Opisy na ocenę półroczną: "+SN[os]+", "+lvn(ol)+", "+oh+" półrocze. Bez nazwisk uczniów. Edytuj, usuwaj i dodawaj własne."));
 const ok=i=>cz?"c|"+os+"|"+ol+"|"+i:os+"|"+ol+"|"+oh+"|"+i,df=cz?CZ:(OD[os+"|"+ol+"|"+oh]||[]),xk=os+ol;
 edL(v,(cz?"cz|":"po|"+oh+"|")+xk,()=>((cz?CZX[xk]:(oh==1?POX[xk]:null))||[]).map(e=>Object.assign({},e)).concat(GL.map((g,i)=>({l:g,x:S.gr[ok(i)]!=null?S.gr[ok(i)]:(df[i]||"")}))))}
+const KON=[{"t": "Konspekt A – grupa 1 (kl. 3 i 2b) i grupa 2 (kl. 1a i 2a)", "p": "głośnik z muzyką, zgniecione kartki papieru (śnieżki), ławka, drabinki, 3 czapki Mikołaja, 3 worki z prezentami, komin, choinka, ciastka, 15 par zalaminowanych obrazków świątecznych, przebrania Mikołaja, pachołki, wzory i puzzle do świątecznej układanki, materac, kule śnieżne, elementy do lepienia bałwana.", "r": [["0–10 min", "Wstępna", "Wprowadzenie: Mikołaj na lodowisku", "Powitanie i opowieść: „Wyobraźcie sobie, że jesteście Mikołajem, który już niedługo dostarczy wszystkie prezenty. Wybrał się na lodowisko, żeby przygotować się do chodzenia po śliskich dachach budynków. Tańczycie na lodzie w rytm muzyki, ale uwaga: nie możecie być zauważeni przez nikogo. Dlatego, gdy ucichnie muzyka, zastygacie w bezruchu”. Dzieci ślizgają się i tańczą po sali przy muzyce, na ciszę zamierają."], ["10–20 min", "Główna", "Bitwa na śnieżki: Mikołaje kontra Renifery", "Dwie drużyny, Mikołaje i Renifery, po obu stronach sali. Śnieżki to zgniecione kartki papieru. Przez 1 minutę drużyny przerzucają jak najwięcej śnieżek na stronę przeciwnika. Wygrywa drużyna, która po upływie minuty ma po swojej stronie mniej śnieżek."], ["20–30 min", "Główna", "Tor przeszkód Świętego Mikołaja", "Dzieci w czapce Mikołaja i z workiem prezentów przechodzą po ławce jak po dachu i po drabinkach, wchodzą do komina, odkładają prezenty pod choinkę, zjadają ciastko i wracają. Ustawienie w 3 rzędach, na zasadzie wyścigu, ale jeszcze bez ścigania się."], ["30–37 min", "Główna", "Świąteczne memory", "Wyścig 3 rzędów. Na końcu sali leży 15 par zalaminowanych obrazków świątecznych, obrazkiem do dołu. Pierwszy z rzędu biegnie i odkrywa 2 obrazki. Jeśli tworzą parę, zabiera je do rzędu, a jeśli nie, odwraca je z powrotem i wraca do rzędu jak renifer, na czworakach. Po powrocie przybija piątkę następnemu. Wygrywa rząd, który zbierze najwięcej par.\nObrazki: Mikołaj, renifer, sanie, choinka, bombka, prezent, bałwan, gwiazda betlejemska, dzwonek, skarpeta na prezenty, laska cukrowa, pierniczek, aniołek, płatek śniegu, czapka Mikołaja."], ["37–57 min", "Główna", "Świąteczne wyścigi", "Wyścigi 3 rzędów, 4 konkurencje:\n1. Slalom Świętego Mikołaja w przebraniu.\n2. Świąteczna układanka: dziecko biegnie, patrzy na wzór do ułożenia i biegnie dalej. Za materacem leżą puzzle, w których może zamienić miejscami tylko 2 elementy, potem wraca.\n3. Toczenie kuli śnieżnej.\n4. Lepienie bałwana."]]}, {"t": "Konspekt B – grupa 3 (kl. 0 i 1b)", "p": "głośnik z muzyką, zgniecione kartki papieru (śnieżki), ławka, drabinki, 3 czapki Mikołaja, 3 worki z prezentami, komin, choinka, ciastka.", "r": [["0–10 min", "Wstępna", "Wprowadzenie: Mikołaj na lodowisku", "Powitanie i opowieść: „Wyobraźcie sobie, że jesteście Mikołajem, który już niedługo dostarczy wszystkie prezenty. Wybrał się na lodowisko, żeby przygotować się do chodzenia po śliskich dachach budynków. Tańczycie na lodzie w rytm muzyki, ale uwaga: nie możecie być zauważeni przez nikogo. Dlatego, gdy ucichnie muzyka, zastygacie w bezruchu”. Dzieci ślizgają się i tańczą po sali przy muzyce, na ciszę zamierają."], ["10–20 min", "Główna", "Bitwa na śnieżki: Mikołaje kontra Renifery", "Dwie drużyny, Mikołaje i Renifery, po obu stronach sali. Śnieżki to zgniecione kartki papieru. Przez 1 minutę drużyny przerzucają jak najwięcej śnieżek na stronę przeciwnika. Wygrywa drużyna, która po upływie minuty ma po swojej stronie mniej śnieżek."], ["20–30 min", "Główna", "Tor przeszkód Świętego Mikołaja", "Dzieci w czapce Mikołaja i z workiem prezentów przechodzą po ławce jak po dachu i po drabinkach, wchodzą do komina, odkładają prezenty pod choinkę, zjadają ciastko i wracają. Ustawienie w 3 rzędach, na zasadzie wyścigu, ale jeszcze bez ścigania się."]]}];
+let mg="wy",mf=false;
+const kin=k=>"<p><b>Temat:</b> Mikołajkowe zabawy i gry ruchowe.<br><b>Czas:</b> 60 min · <b>Miejsce:</b> sala gimnastyczna.<br><b>Prowadzący:</b> w czapce Mikołaja, w tle świąteczna muzyka.</p><p><b>Cele:</b> do uzupełnienia.</p><p><b>Przybory:</b> "+k.p+"</p><table class=kt><thead><tr><th>Czas<th>Część<th>Zabawa<th>Przebieg i uwagi</thead><tbody>"+k.r.map(r=>"<tr><td class=kc>"+r[0]+"<td class=kp>"+r[1]+"<td class=kz>"+r[2]+"<td>"+r[3].split("\n").join("<br>")).join("")+"</tbody></table>";
+const MATW=[{id:"miko",t:"Mikołajkowe potyczki",d:"7 grudnia 2026 · sala gimnastyczna · klasy 0–3"}];
+const pg=(n,k,z)=>Array.from({length:k},(_,i)=>n+"-"+(z?"0":"")+(i+1)),pdf=n=>["Pobierz PDF",n+".pdf"],wrd=n=>["Pobierz Word",n+".docx"];
+const MIKO=[{id:"ka",t:"Konspekt A",d:"Grupa 1 (kl. 3 i 2b) i grupa 2 (kl. 1a i 2a) · 60 min",h:()=>kin(KON[0]),f:[pdf("mikolajki-konspekt-a"),wrd("mikolajki-konspekt-a")]},
+{id:"kb",t:"Konspekt B",d:"Grupa 3 (kl. 0 i 1b), wersja uproszczona · 60 min",h:()=>kin(KON[1]),f:[pdf("mikolajki-konspekt-b"),wrd("mikolajki-konspekt-b")]},
+{id:"me",t:"Karty do świątecznego memory",d:"15 par obrazków z rewersem · po 10 stron A4",g:pg("mikolajki-memory",5,1).concat("mikolajki-rewers-01"),f:[["Pobierz obrazki (PDF)","mikolajki-memory-obrazki.pdf"],["Pobierz rewersy (PDF)","mikolajki-memory-rewersy.pdf"]]},
+{id:"ko",t:"Cegiełki na komin",d:"Wzór cegieł do oklejenia komina na torze przeszkód · A4 poziomo",g:pg("mikolajki-cegielki",1),f:[pdf("mikolajki-cegielki-na-komin")]},
+{id:"zn",t:"Kartka „Zapraszamy do głównego wejścia”",d:"Oznaczenie wejścia ze strzałką w lewo · A4 poziomo",g:pg("mikolajki-kartka",1),f:[pdf("mikolajki-kartka-wejscie")]}];
+const KARTY=[{lv:1,id:"kn",t:"Litera n, N",d:"Pisanie po śladzie w trzylinii · 1 strona",g:pg("karta-klasa-1-litera-n",1),f:[pdf("karta-klasa-1-litera-n")]},
+{lv:1,id:"kg",t:"Nocne niebo",d:"3 karty: Co widać na niebie?, Połącz gwiazdy, Moja nocna obserwacja",g:pg("karty-klasa-1-nocne-niebo",3),f:[pdf("karty-klasa-1-nocne-niebo")],n:["Karta 1: rozmowa o tym, co widać na niebie w dzień i w nocy. Samolot i chmura to haczyk do dyskusji (widać je i w dzień, i w nocy).","Karta 2: połącz kropki, czyli liczenie do 7, porównywanie liczb i własny gwiazdozbiór (można naklejać gwiazdki).","Karta 3: nocna praca domowa dla chętnych. Rurkę dzieci zwijają z kartki A4."]},
+{lv:1,id:"kr",t:"Robot-sportowiec",d:"Informatyka i WF · 3 poziomy trudności · 3 strony dla ucznia i 1 dla nauczyciela",g:pg("karta-klasa-1-robot-sportowiec",4),f:[pdf("karta-klasa-1-robot-sportowiec"),wrd("karta-klasa-1-robot-sportowiec")]},
+{lv:2,id:"kw",t:"Karty pracy na WF",d:"3 karty: Moja rozgrzewka, Bezpiecznie i zdrowo na WF, Moja ulubiona gra na WF",g:pg("karty-klasa-2-wf",3),f:[pdf("karty-klasa-2-wf")],n:["Karta 1, podpisy: A przysiad, B krążenia ramion, C pajacyki, D krążenia głowy, E skłon, F krążenia bioder. Rozgrzewka przygotowuje mięśnie i stawy do wysiłku i chroni przed kontuzją.","Karta 2: nie zabieramy np. biżuterii, zegarka, gumy do żucia, bo można się skaleczyć lub zakrztusić. Przykładowe zasady: słuchamy poleceń nauczyciela, nie popychamy się, ćwiczymy w stroju i butach sportowych, zgłaszamy, gdy coś boli.","Karta 3: dobrze sprawdza się po lekcji z grą zespołową. Chętni mogą przedstawić swoją grę klasie."]}];
+function mrow(o){const w=el("div","it"),op=open=="mat"+o.id,b=el("button","hd"),s=el("span","tt");b.setAttribute("aria-expanded",op);s.append(el("span","mt",o.t));if(o.d)s.append(el("span","md",o.d));b.append(s,el("i","bd",op?"Zwiń":"Pokaż"));b.onclick=()=>{open=op?null:"mat"+o.id;R()};w.append(b);
+if(op){const bo=el("div","bo");if(o.h){const x=el("div");x.innerHTML=o.h();bo.append(x)}if(o.x){const x=el("p","",o.x);x.style.whiteSpace="pre-wrap";bo.append(x)}
+if(o.g){const x=el("div","pp");o.g.forEach((n,i)=>{const m=el("img");m.src="/podglad/"+n+".webp";m.alt=o.t+", strona "+(i+1);x.append(m)});bo.append(x)}
+if(o.n){const x=el("div","dn");x.append(el("b","","Dla nauczyciela"));o.n.forEach(t=>x.append(el("p","",t)));bo.append(x)}
+const f=el("div","fm");f.style.margin="12px 0 0";(o.f||[]).forEach(([t,n],i)=>{const q=el("a","bt"+(i?"":" pri"),t);q.href="/pliki/"+n;q.download=n;f.append(q)});
+if(o.u&&/^https?:\/\//i.test(o.u)){const a=el("a","bt","Otwórz link");a.href=o.u;a.target="_blank";a.rel="noopener noreferrer";f.append(a)}
+if(o.del){const q=el("button","bt","Usuń");q.onclick=o.del;f.append(q)}if(f.children.length)bo.append(f);w.append(bo)}return w}
+function vm(v){const f=el("div","fm");[["wy","Wydarzenia"],["le","Lekcje"],["ka","Karty pracy"]].forEach(([i,t])=>{const b=el("button","tab"+(mg==i?" on":""),t);b.onclick=()=>{mg=i;open=null;mf=false;R()};f.append(b)});v.append(f);
+const my=(S.mat||[]).filter(m=>m.g==mg);
+if(mg=="wy")MATW.forEach(e=>{v.append(el("h1","",e.t));v.append(el("p","sub",e.d));MIKO.forEach(o=>v.append(mrow(o)))});
+const own=m=>mrow({id:m.id,t:m.t,x:m.x,u:m.u,del:()=>{if(confirm("Usunąć materiał „"+m.t+"”?")){S.mat=S.mat.filter(y=>y.id!=m.id);open=null;sv();R()}}});
+if(mg=="ka")LV.wf.forEach(n=>{const a=KARTY.filter(k=>k.lv==n),b=my.filter(m=>m.lv==n);if(a.length+b.length){v.append(el("h2","",n?"Klasa "+n:"Zerówka"));a.forEach(k=>v.append(mrow(k)));b.forEach(m=>v.append(own(m)))}});
+else if(my.length){v.append(el("h2","",mg=="wy"?"Dodane przez Ciebie":"Materiały do lekcji"));my.forEach(m=>v.append(own(m)))}
+else if(mg=="le"&&!mf){const e=el("div","pu");e.append(el("i"),el("p","","Nie ma tu jeszcze materiałów do lekcji."));v.append(e)}
+if(!mf){const b=el("button","bt","Dodaj materiał");b.style.marginTop="8px";b.onclick=()=>{mf=true;R();const i=$("mti");if(i)i.focus()};v.append(b);return}
+const w=el("div","it"),bo=el("div","bo"),ti=el("input"),u=el("input"),x=el("textarea"),er=el("p","sub");ti.id="mti";u.type="url";u.placeholder="https://…";er.style.color="var(--er)";er.setAttribute("role","alert");
+[["Nazwa",ti],["Link do pliku lub strony (opcjonalnie)",u],["Opis (opcjonalnie)",x]].forEach(([t,i])=>{const l=el("label","",t);l.append(i);bo.append(l)});const kl=el("select");if(mg=="ka"){LV.wf.forEach(n=>{const o=el("option","",lvn(n));o.value=n;kl.append(o)});kl.value="1";const l=el("label","","Poziom");l.append(kl);bo.append(l)}
+const g=el("div","fm"),ok=el("button","bt pri","Zapisz materiał"),no=el("button","bt","Anuluj");g.style.margin="12px 0 0";no.onclick=()=>{mf=false;R()};
+ok.onclick=()=>{const t=ti.value.trim();let l=u.value.trim();if(!t){er.textContent="Wpisz nazwę materiału.";ti.focus();return}if(l&&!/^https?:\/\//i.test(l)){if(/^[a-z][a-z0-9+.-]*:/i.test(l)){er.textContent="Link musi zaczynać się od https://";u.focus();return}l="https://"+l}
+(S.mat=S.mat||[]).push(Object.assign({id:nid(),g:mg,t,u:l,x:x.value.trim()},mg=="ka"?{lv:+kl.value}:{}));mf=false;sv();R()};g.append(ok,no);bo.append(er,g);w.append(bo);v.append(w)}
 function R(){const nv=$("nv"),v=$("v");nv.textContent="";v.textContent="";
-[["dz","Aktualności"],["kl","Klasy"],["ro","Rozkłady"],["oc","Oceny"]].forEach(([i,t])=>{const b=el("button","tab"+(tab==i?" on":""),t);b.onclick=()=>{tab=i;open=null;R()};nv.append(b)});
-({dz:vd,kl:vk,ro:vr,oc:vo})[tab](v)}
+[["dz","Aktualności"],["kl","Klasy"],["ro","Rozkłady"],["oc","Oceny"],["ma","Materiały"]].forEach(([i,t])=>{const b=el("button","tab"+(tab==i?" on":""),t);if(tab==i)b.setAttribute("aria-current","page");b.onclick=()=>{tab=i;open=null;mf=false;R()};nv.append(b)});
+({dz:vd,kl:vk,ro:vr,oc:vo,ma:vm})[tab](v)}
 try{S=mig(JSON.parse(localStorage.getItem("k1v2")||"{}"))}catch(e){}
 R();
 let lastD=td();
-function tick(){const n=new Date(),e=$("ck");if(e){e.textContent="";const t=document.createElement("b");t.style.cssText="display:block;font-size:1.15rem;color:var(--t);font-variant-numeric:tabular-nums";t.textContent=n.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit",second:"2-digit"});const d=document.createElement("span");d.textContent=n.toLocaleDateString("pl-PL",{weekday:"short",day:"numeric",month:"short",year:"numeric"});e.append(t,d)}
+function tick(){const n=new Date(),e=$("ck");if(e){e.textContent="";const t=document.createElement("b");t.style.cssText="display:block;font-size:1.15rem;color:#fff;font-variant-numeric:tabular-nums";t.textContent=n.toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit",second:"2-digit"});const d=document.createElement("span");d.textContent=n.toLocaleDateString("pl-PL",{weekday:"short",day:"numeric",month:"short",year:"numeric"});e.append(t,d)}
 if(td()!=lastD){lastD=td();cm=0;if(tab=="dz"){const a=document.activeElement;if(!a||!/INPUT|TEXTAREA|SELECT/.test(a.tagName))R()}}}
 tick();setInterval(tick,1000);document.addEventListener("visibilitychange",()=>{if(!document.hidden){tick();if(tab=="dz"){const a=document.activeElement;if(!a||!/INPUT|TEXTAREA|SELECT/.test(a.tagName))R()}}});
 const KEY="mszk_key",AK="mszk_api";function abase(){if((window.MSZ_SAME||/\.workers\.dev$/.test(location.hostname)))return "";try{return(localStorage.getItem(AK)||"").trim().replace(/\/+$/,"")}catch(e){return""}}let ver=0,rt=null,pend=null,busy=false;
 function gkey(){try{return localStorage.getItem(KEY)||""}catch(e){return""}}
 function sk(v){try{if(v)localStorage.setItem(KEY,v);else localStorage.removeItem(KEY)}catch(e){}}
-function sy(t,bad,login){const e=$("sy");if(!e)return;e.textContent="";const sp=document.createElement("span");sp.textContent=t;if(bad)sp.style.color="#b00020";e.append(sp);
+function sy(t,bad,login){const e=$("sy");if(!e)return;e.textContent="";const sp=document.createElement("span");sp.textContent=t;if(bad)sp.style.color="var(--er)";e.append(sp);
 if(login){const need=!(window.MSZ_SAME||/\.workers\.dev$/.test(location.hostname)),u=document.createElement("input");u.type="url";u.placeholder="Adres serwera, np. https://mszkola.twojanazwa.workers.dev";u.value=abase();u.style.cssText="width:100%";const i=document.createElement("input");i.type="password";i.placeholder="Hasło do MSzkoły";i.style.cssText="width:auto;flex:1;min-width:140px";const b=document.createElement("button");b.className="bt";b.textContent="Zaloguj";
 const go=()=>{if(!i.value)return;if(need){let x=u.value.trim();if(!x)return u.focus();if(!/^https?:\/\//.test(x))x="https://"+x;try{localStorage.setItem(AK,x)}catch(e){}}sk(i.value);load()};b.onclick=go;i.onkeydown=x=>{if(x.key=="Enter")go()};if(need)e.append(u);e.append(i,b);return}
 if(gkey()){const b=document.createElement("button");b.className="sm";b.textContent="Wyloguj";b.onclick=()=>{sk("");location.reload()};e.append(b)}}

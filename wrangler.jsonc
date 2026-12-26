@@ -4,7 +4,11 @@
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "keep_vars": true,
+  // Pliki publiczne: szkic sowy, materiały do pobrania i ich podglądy
+  "assets": { "directory": "./public" },
   "kv_namespaces": [
     { "binding": "DB", "id": "48df1e801388454b9c65fb6fe92d188a" }
-  ]
+  ],
+  // Podgląd gałęzi (wrangler preview): celowo bez bazy DB, aby nie dotykał prawdziwych danych
+  "previews": {}
 }

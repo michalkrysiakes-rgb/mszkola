@@ -6,5 +6,7 @@
   "keep_vars": true,
   "kv_namespaces": [
     { "binding": "DB", "id": "48df1e801388454b9c65fb6fe92d188a" }
-  ]
+  ],
+  // Podgląd gałęzi (wrangler preview): celowo bez bazy DB, aby nie dotykał prawdziwych danych
+  "previews": {}
 }

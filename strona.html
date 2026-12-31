@@ -64,7 +64,10 @@ textarea{min-height:110px;resize:vertical}
 .pp{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;margin-top:4px}.pp img{height:230px;width:auto;flex:none;border:1px solid var(--b);background:#fff}.dn{border-top:1px solid var(--b);margin-top:12px;padding-top:4px}
 .pu{text-align:center;color:var(--m);padding:26px 0 14px}.pu i{display:block;width:120px;height:101px;margin:0 auto;background:var(--m);-webkit-mask:url(/sowa-glowa.svg) center/contain no-repeat;mask:url(/sowa-glowa.svg) center/contain no-repeat}
 @media(max-width:560px){main{min-height:100vh}.kt,.kt tbody{display:block}.kt thead{display:none}.kt tr{display:block;border-top:1px solid var(--b);padding:9px 0}.kt td{display:block;border:0;padding:1px 0}.kt .kc,.kt .kp{display:inline;color:var(--m);font-size:.82rem}.kt .kp::before{content:"· "}}
-@media(max-width:430px){#nv{padding:0 4px;justify-content:space-between}#nv .tab{font-size:.86rem;padding:12px 6px 9px}.nz span{display:none}}
+/* narzędzia */
+.nzr{align-items:flex-start;padding:12px 14px}.nzr a.mt{color:var(--a);overflow-wrap:anywhere}.nzr p{margin:6px 0 0;font-size:.9rem;white-space:pre-wrap;overflow-wrap:anywhere}.nzr .md{overflow-wrap:anywhere}.nzr .sm{padding:6px 10px;text-decoration:none}
+@media(max-width:480px){#nv{display:grid;grid-template-columns:repeat(3,1fr);padding:0 4px}#nv .tab{font-size:.9rem;padding:9px 6px 6px;text-align:center}html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 88px)}}
+@media(max-width:430px){.nz span{display:none}}
 </style></head><body><img class="tlo" src="/sowa.svg" alt=""><header class="top"><div class="in"><img class="znak" src="/sowa-glowa.svg" alt="Sowa, znak MSzkoły"><div class="nz"><strong>MSzkoła</strong><span>Informatyka i wychowanie fizyczne</span></div><span id="ck"></span></div></header><nav id="nv" aria-label="Główne"></nav><main><div id="sy"></div><div id="v"></div></main>
 <script>
 const D=[["#","I półrocze"],
@@ -341,9 +344,40 @@ const w=el("div","it"),bo=el("div","bo"),ti=el("input"),u=el("input"),x=el("text
 const g=el("div","fm"),ok=el("button","bt pri","Zapisz materiał"),no=el("button","bt","Anuluj");g.style.margin="12px 0 0";no.onclick=()=>{mf=false;R()};
 ok.onclick=()=>{const t=ti.value.trim();let l=u.value.trim();if(!t){er.textContent="Wpisz nazwę materiału.";ti.focus();return}if(l&&!/^https?:\/\//i.test(l)){if(/^[a-z][a-z0-9+.-]*:/i.test(l)){er.textContent="Link musi zaczynać się od https://";u.focus();return}l="https://"+l}
 (S.mat=S.mat||[]).push(Object.assign({id:nid(),g:mg,t,u:l,x:x.value.trim()},mg=="ka"?{lv:+kl.value}:{}));mf=false;sv();R()};g.append(ok,no);bo.append(er,g);w.append(bo);v.append(w)}
+/* Narzędzia: linki i własne pliki (S.nz); pliki leżą w KV pod kluczem plik-<id>, dostępne po haśle */
+let nf=null,nup=false;const NMAX=20*1024*1024;
+const nsz=n=>n<1024*1024?Math.max(1,Math.round(n/1024))+" KB":(n/1024/1024).toFixed(1).replace(".",",")+" MB",nho=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return ""}};
+async function plik(m,id,body){const r=await fetch(abase()+"/api/plik/"+id,{method:m,headers:{"x-key":gkey()},body,cache:"no-store"});if(r.ok)return r;
+throw new Error(r.status==401?"Zaloguj się ponownie.":r.status==404?"Nie ma tego pliku na serwerze. Jeśli dodano go przed chwilą, spróbuj za minutę.":r.status==413?"Plik jest za duży (najwięcej 20 MB).":"Błąd serwera "+r.status+".")}
+function nrow(m){const w=el("div","it rw nzr"),s=el("div","tt"),g=el("span","bg"),er=el("p");er.style.color="var(--er)";er.setAttribute("role","alert");er.hidden=true;
+const ln=c=>{const a=el("a",c);a.href=m.u;a.target="_blank";a.rel="noopener noreferrer";return a},isU=/^https?:\/\//i.test(m.u||"");
+if(isU){const a=ln("mt");a.textContent=m.t;s.append(a)}else s.append(el("span","mt",m.t));
+const d=isU?nho(m.u):m.f?m.f.n+" · "+nsz(m.f.s):"";if(d&&d!=m.t)s.append(el("span","md",d));if(m.x)s.append(el("p","",m.x));s.append(er);
+if(isU){const a=ln("sm");a.textContent="Otwórz";g.append(a)}
+if(m.f){const b=el("button","sm","Pobierz");b.onclick=async()=>{b.disabled=true;b.textContent="Pobieram…";er.hidden=true;try{const o=URL.createObjectURL(await(await plik("GET",m.id)).blob()),a=el("a");a.href=o;a.download=m.f.n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(o),60000)}catch(e){er.textContent=e instanceof TypeError?"Brak połączenia. Spróbuj ponownie.":e.message;er.hidden=false}b.disabled=false;b.textContent="Pobierz"};g.append(b)}
+const e=el("button","sm","✎"),x=el("button","sm","✕");e.title="Popraw";e.setAttribute("aria-label","Popraw: "+m.t);x.title="Usuń";x.setAttribute("aria-label","Usuń: "+m.t);
+e.onclick=()=>{if(nup)return;nf={k:m.k,id:m.id};R();nfoc()};x.onclick=()=>{if(nup||!confirm("Usunąć „"+m.t+"”?"))return;S.nz=S.nz.filter(y=>y.id!=m.id);sv();R();if(m.f)plik("DELETE",m.id).catch(()=>{})};g.append(e,x);w.append(s,g);return w}
+const nfoc=()=>{const i=$("nzi");if(i){i.focus();i.scrollIntoView({block:"center"})}};
+function nform(){const L=nf.k=="l",o=nf.id?(S.nz||[]).find(y=>y.id==nf.id)||{}:{},w=el("div","it"),bo=el("div","bo"),u=el("input"),fi=el("input"),t=el("input"),x=el("textarea"),er=el("p","sub");er.style.color="var(--er)";er.setAttribute("role","alert");
+u.type="url";u.placeholder="https://…";u.value=o.u||"";fi.type="file";t.value=o.t||"";x.value=o.x||"";x.style.minHeight="70px";(L?u:t).id="nzi";
+const F=L?[["Link",u],["Nazwa (opcjonalnie)",t],["Opis (opcjonalnie)",x]]:[["Nazwa",t],["Opis lub treść (opcjonalnie)",x]];if(!L&&!nf.id)F.splice(1,0,["Plik (opcjonalnie, do 20 MB)",fi]);
+F.forEach(([n,i])=>{const l=el("label","",n);l.append(i);bo.append(l)});fi.onchange=()=>{const f=fi.files[0];if(f&&!t.value.trim())t.value=f.name.replace(/\.[^.]+$/,"")};
+const g=el("div","fm"),ok=el("button","bt pri","Zapisz"),no=el("button","bt","Anuluj");g.style.margin="12px 0 0";no.onclick=()=>{nf=null;R()};
+const bad=(m,i)=>{er.textContent=m;if(i)i.focus()};
+ok.onclick=async()=>{er.textContent="";let l=u.value.trim(),n=t.value.trim();const f=fi.files[0],id=nf.id||nid(),N={id,k:nf.k,t:n,x:x.value.trim()};
+if(L){if(!l)return bad("Wklej link.",u);if(!/^https?:\/\//i.test(l)){if(/^[a-z][a-z0-9+.-]*:(?!\d)/i.test(l))return bad("Link musi zaczynać się od https://",u);l="https://"+l}if(!nho(l))return bad("To nie wygląda na poprawny link.",u);N.u=l;N.t=n||nho(l)}
+else{if(!n)return bad("Wpisz nazwę materiału.",t);if(o.f)N.f=o.f;
+if(f){if(f.size>NMAX)return bad("Plik ma "+nsz(f.size)+", a może mieć najwyżej 20 MB. Większy plik wrzuć np. na Dysk Google i wklej do niego link.");if(!f.size)return bad("Ten plik jest pusty.");if(!ref)return bad("Aby dodać plik, najpierw zaloguj się u góry strony.");
+nup=true;ok.disabled=no.disabled=true;ok.textContent="Wysyłam plik…";try{await plik("PUT",id,f);N.f={n:f.name,s:f.size}}catch(e){bad(e instanceof TypeError?"Nie udało się wysłać pliku. Sprawdź połączenie i spróbuj ponownie.":e.message);return}finally{nup=false;ok.disabled=no.disabled=false;ok.textContent="Zapisz"}}}
+S.nz=S.nz||[];const i=S.nz.findIndex(y=>y.id==id);if(i<0)S.nz.push(N);else S.nz[i]=N;nf=null;sv();R()};
+g.append(ok,no);bo.append(er,g);w.append(bo);return w}
+function vn(v){v.append(el("h1","","Narzędzia"),el("p","sub","Przydatne strony, programy i własne materiały nauczyciela informatyki."));
+if(nf&&!nf.id)v.append(nform());else{const f=el("div","fm");[["l","Wklej link"],["m","Dodaj materiał"]].forEach(([k,t])=>{const b=el("button","bt"+(k=="l"?" pri":""),t);b.onclick=()=>{if(nup)return;nf={k};R();nfoc()};f.append(b)});v.append(f)}
+const A=S.nz||[];[["l","Linki"],["m","Moje materiały"]].forEach(([k,h])=>{const a=A.filter(m=>m.k==k);if(a.length){v.append(el("h2","",h));a.forEach(m=>v.append(nf&&nf.id==m.id?nform():nrow(m)))}});
+if(!A.length&&!nf){const e=el("div","pu");e.append(el("i"),el("p","","Nie ma tu jeszcze narzędzi. Wklej pierwszy link albo dodaj materiał."));v.append(e)}}
 function R(){const nv=$("nv"),v=$("v");nv.textContent="";v.textContent="";
-[["dz","Aktualności"],["kl","Klasy"],["ro","Rozkłady"],["oc","Oceny"],["ma","Materiały"]].forEach(([i,t])=>{const b=el("button","tab"+(tab==i?" on":""),t);if(tab==i)b.setAttribute("aria-current","page");b.onclick=()=>{tab=i;open=null;mf=false;R()};nv.append(b)});
-({dz:vd,kl:vk,ro:vr,oc:vo,ma:vm})[tab](v)}
+[["dz","Aktualności"],["kl","Klasy"],["ro","Rozkłady"],["oc","Oceny"],["ma","Materiały"],["nz","Narzędzia"]].forEach(([i,t])=>{const b=el("button","tab"+(tab==i?" on":""),t);if(tab==i)b.setAttribute("aria-current","page");b.onclick=()=>{if(nup)return;tab=i;open=null;mf=false;nf=null;R()};nv.append(b)});
+({dz:vd,kl:vk,ro:vr,oc:vo,ma:vm,nz:vn})[tab](v)}
 try{S=mig(JSON.parse(localStorage.getItem("k1v2")||"{}"))}catch(e){}
 R();
 let lastD=td();
@@ -363,7 +397,7 @@ const hh=()=>new Date().toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-dig
 async function push(){rt=null;if(!pend||busy)return;const b=pend;pend=null;busy=true;try{const j=await api("PUT",b);ver=j.v||ver;sy("Zalogowany – zapisano w chmurze o "+hh()+".")}catch(e){if(e.code==401){ref=null;sk("");sy("Sesja wygasła – podaj hasło ponownie.",1,1)}else{pend=pend||b;sy("Brak połączenia – zmiany czekają na zapis ("+e.message+").",1);rt=setTimeout(push,15000)}}finally{busy=false;if(pend&&!rt)rt=setTimeout(push,2500)}}
 const REF={set:s=>{pend=JSON.stringify(s);clearTimeout(rt);rt=setTimeout(push,2500);return Promise.resolve()}};
 const flush=()=>{if(pend){clearTimeout(rt);push()}};
-const idle=()=>{const a=document.activeElement;return Date.now()-lw>5000&&!pend&&!busy&&(!a||!/INPUT|TEXTAREA|SELECT/.test(a.tagName))};
+const idle=()=>{const a=document.activeElement;return !nf&&Date.now()-lw>5000&&!pend&&!busy&&(!a||!/INPUT|TEXTAREA|SELECT/.test(a.tagName))};
 async function load(){if(!gkey()||(!(window.MSZ_SAME||/\.workers\.dev$/.test(location.hostname))&&!abase())){sy("Zaloguj się, aby zapisywać i synchronizować dane między telefonem a laptopem.",0,1);return}
 sy("Łączę z serwerem…");try{const j=await api("GET");ver=j.v||0;if(j.s&&j.s.cl){S=mig(j.s);try{localStorage.setItem("k1v2",JSON.stringify(S))}catch(e){}R()}ref=REF;sy("Zalogowany – zmiany zapisują się w chmurze i synchronizują między urządzeniami.")}
 catch(e){if(e.code==401){sk("");sy("Złe hasło. Spróbuj ponownie.",1,1)}else{sy("Nie mogę połączyć się z serwerem ("+e.message+"). Sprawdź adres serwera i hasło.",1,1)}}}
